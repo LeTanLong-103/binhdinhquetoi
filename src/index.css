@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ocean-deep: #02121f;
+    --ocean-mid: #073252;
+    --jade-accent: #2dd4bf;
+    --sun-gold: #facc15;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #02121f;
+    color: #f8fafc;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #073252 0%, #02121f 55%, #010b14 100%);
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #02121f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #14b8a6, #eab308);
+    border-radius: 9999px;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(7, 50, 82, 0.42), rgba(2, 18, 31, 0.72));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .glass-gold {
+    background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(4, 30, 51, 0.65));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(250, 204, 21, 0.28);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #fffbeb 0%, #fde047 45%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-ocean {
+    background: linear-gradient(135deg, #f8fafc 0%, #5eead4 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .perspective-1200 {
+    perspective: 1200px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translate3d(-6%, 0, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(5%, -1.5%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1.04);
+  }
+}
+
+@keyframes sun-pulse {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(24px, -90px, 0);
+    opacity: 0;
+  }
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 28s ease-in-out infinite;
+}
+
+.animate-sun-pulse {
+  animation: sun-pulse 7s ease-in-out infinite;
+}
+
+.animate-float-particle {
+  animation: float-particle linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-drift,
+  .animate-sun-pulse,
+  .animate-float-particle {
+    animation: none !important;
+  }
+}
